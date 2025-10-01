@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="display-4 fw-bold mt-4">Пост</h1>
+  <div class="col-12 col-md-8">
+      <div class="card shadow-sm">
+        <div class="card">
+          <div class="card-header bg-secondary text-white">
+            <h2>{{ post.title }}</h2>
+
+          </div>
+
+                <div class="col">{{ post.content }}</div>
+
+              <div class="row p-1">
+                <div class="col">{{ post.published_date }}</div>
+              </div>
+              <div class="row p-1">
+              </div>
+              <div class="row p-1">
+                <div class="col">
+
+                  <a href="{% url 'update_post' pk=post.id %}" class="btn btn-primary">Редактировать</a>
+                  <a href="{% url 'post_delete' pk=post.id %}" class="btn btn-primary">Удалить</a>
+                    <a href="{% url 'post_list' %}" class="btn btn-secondary">Отмена</a>
+                    <h2>Комментарии ({{comments.count}})</h2>
+{% for comment in comments %}
+<div class="comment">
+    <p><strong>{{ comment.author.username }}</strong> - {{ comment.created_date }}</p>
+    <p>{{ comment.content}}</p>
+</div>
+{% empty %}
+<p>Пока нет комментариев.</p>
+{% endfor %}
+
+<!-- Форма добавления комментария -->
+{% if user.is_authenticated %}
+<h3>Оставить комментарий</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ comment_form.as_p }}
+    <button type="submit" class="btn btn-primary">Отправить</button>
+     <a href="{% url 'post_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% else %}
+<p><a href="{% url 'login' %}">Войдите</a>, чтобы оставить комментарий.</p>
+{% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+  </div>
+</div>
+
+
+{% endblock %}

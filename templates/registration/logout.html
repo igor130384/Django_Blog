@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Вы вышли из системы</h2>
+<p>Спасибо за визит. Возвращайтесь скоро!</p>
+<a href="{% url 'login' %}">Войти снова</a>
+{% endblock %}
+
+
+{% if user.is_authenticated %}
+        <li class="nav-item">
+            <span class="nav-link px-2">Привет, {{ user.username }}!</span>
+        </li>
+        <li class="nav-item">
+            <form method="post" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-primary btn-sm ms-2">
+                    Выйти
+                </button>
+            </form>
+        </li>
+        {% else %}
+        <li class="nav-item">
+            <a href="{% url 'login' %}" class="btn btn-outline-primary me-2">Войти</a>
+        </li>
+        {% endif %}
