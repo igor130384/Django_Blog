@@ -24,4 +24,5 @@ urlpatterns = [
     path('', index, name='index'),
     path('blog/', include('blog.urls')),
     path('users/', include('users.urls')),
+    path('chat/', include('chat.urls')),
 ]

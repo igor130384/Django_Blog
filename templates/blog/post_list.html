@@ -5,6 +5,7 @@
 {% block content %}
     <h1>Посты</h1>
  <a href="{% url 'create_post' %}" class="btn btn-primary active">Создать пост</a>
+ <a href="{% url 'user_list' %}" class="btn btn-primary active">Начать чат</a>
 
     <ul>
     {% for post in posts %}

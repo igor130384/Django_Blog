@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Чат с {{partner.username }}</h4>
+                </div>
+
+                <div class="card-body" style="height: 400px; overflow-y: auto;">
+                    {% for message in chat_messages %}
+                        <div class="d-flex {% if message.sender == user %}justify-content-end{% else %}justify-content-start{% endif %} mb-3">
+                            <div class="card {% if message.sender == user %}bg-primary text-white{% endif %}" style="max-width: 70%;">
+                                <div class="card-body p-2">
+                                    <p class="card-text mb-1">{{ message.message }}</p>
+                                    <small class="{% if message.sender == user %}text-white-50{% else %}text-muted{% endif %}">
+                                        {{ message.timestamp|date:"H:i" }}
+                                        {% if message.sender == user and message.is_read %}
+                                            <i class="fas fa-check-double"></i>
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="text-center text-muted">Нет сообщений</p>
+                    {% endfor %}
+
+                </div>
+
+                <div class="card-footer">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            {{ form.message }}
+                            <button type="submit" class="btn btn-primary">Отправить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

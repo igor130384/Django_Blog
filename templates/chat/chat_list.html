@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Мои чаты</h2>
+
+    {% if chat_partners %}
+        <div class="list-group">
+        {% for partner in chat_partners %}
+            <a href="{% url 'chat_with_user' partner.id %}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ partner.username }}</h5>
+                    <small>Написать сообщение</small>
+                </div>
+                <p class="mb-1">Последнее сообщение...</p>
+            </a>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p>У вас пока нет сообщений</p>
+    {% endif %}
+</div>
+{% endblock %}
